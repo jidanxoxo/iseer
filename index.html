@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iseer - See beyond the Surface</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Remix Icon for icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body>
+    <!-- SVG Filter for removing black background and enhancing text clarity -->
+    <svg width="0" height="0" style="position: absolute; width: 0; height: 0; pointer-events: none;">
+        <filter id="remove-black" color-interpolation-filters="sRGB">
+            <!-- Generate alpha mask -->
+            <feColorMatrix type="matrix" values="
+                1 0 0 0 0
+                0 1 0 0 0
+                0 0 1 0 0
+                3 3 3 0 0" result="sumMap" />
+            <feComponentTransfer in="sumMap" result="alphaMap">
+                <feFuncA type="linear" slope="2.5" intercept="-0.1"/>
+            </feComponentTransfer>
+            
+            <!-- Boost colors to remove dark edges/halos -->
+            <feComponentTransfer in="SourceGraphic" result="boostedColors">
+                <feFuncR type="linear" slope="1.5" />
+                <feFuncG type="linear" slope="1.5" />
+                <feFuncB type="linear" slope="1.5" />
+            </feComponentTransfer>
+
+            <feComposite in="boostedColors" in2="alphaMap" operator="in" />
+        </filter>
+    </svg>
+
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="loader-content">
+            <h1 class="glitch" data-text="ISEER">ISEER</h1>
+            <div class="progress-bar"><div class="progress"></div></div>
+        </div>
+    </div>
+
+    <!-- Backgrounds -->
+    <div class="video-background">
+        <video autoplay muted loop playsinline id="bg-video">
+            <source src="../video_1595853d8172.mp4" type="video/mp4">
+        </video>
+        <div class="bg-overlay"></div>
+    </div>
+
+    <div class="smooth-scroll-wrapper">
+        <!-- Global VFX -->
+        <canvas id="particles-canvas"></canvas>
+        
+        <!-- Top Navbar -->
+        <header class="navbar">
+            <div class="logo">
+                <img src="/home/inan/.gemini/antigravity/brain/864cbf89-be78-481e-9e9b-eaf1853a08e2/media__1784451749621.jpg" alt="Iseer Logo" class="brand-logo">
+            </div>
+            <div class="nav-actions">
+                <div class="dropdown glass-panel">
+                    <img src="https://flagcdn.com/w20/gb.png" alt="English" class="flag">
+                    <span>English</span>
+                    <i class="ri-arrow-down-s-line"></i>
+                </div>
+                <button class="btn-login glass-panel">login</button>
+                <button class="btn-search glass-panel"><i class="ri-search-line"></i></button>
+            </div>
+        </header>
+
+        <!-- Main Hero -->
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">
+                        <span class="reveal-text">See beyond</span><br>
+                        <span class="reveal-text highlight">the Surface.</span>
+                    </h1>
+                </div>
+                <div class="hero-sub">
+                    <p class="reveal-fade">See how Iseer strives to shape a better world.</p>
+                    <div class="hero-buttons">
+                        <a href="#" class="btn-primary magnetic"><span class="btn-text">Build with Arete</span> <i class="ri-arrow-right-up-line"></i></a>
+                        <a href="#" class="btn-secondary magnetic"><span class="btn-text">Read our research +</span></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features (Cards for 3D tilt) -->
+        <section class="features">
+            <h2 class="section-title">Futuristic Intelligence</h2>
+            <div class="cards-container">
+                <div class="glass-card tilt-card" data-tilt data-tilt-glare data-tilt-max-glare="0.5">
+                    <div class="card-icon"><i class="ri-brain-line"></i></div>
+                    <h3>Neural Networks</h3>
+                    <p>Advanced deep learning models shaping the future.</p>
+                </div>
+                <div class="glass-card tilt-card" data-tilt data-tilt-glare data-tilt-max-glare="0.5">
+                    <div class="card-icon"><i class="ri-robot-2-line"></i></div>
+                    <h3>AGI Research</h3>
+                    <p>Pioneering the next generation of artificial general intelligence.</p>
+                </div>
+                <div class="glass-card tilt-card" data-tilt data-tilt-glare data-tilt-max-glare="0.5">
+                    <div class="card-icon"><i class="ri-shield-keyhole-line"></i></div>
+                    <h3>Secure By Design</h3>
+                    <p>Enterprise-grade security embedded in our core systems.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Architecture Section -->
+        <section class="interactive-section">
+            <div class="interactive-container">
+                <!-- Left: Diagram -->
+                <div class="diagram-wrapper">
+                    <div class="diagram-core">
+                        <!-- 3D Squashed Rings Container -->
+                        <div class="diagram-rings">
+                            <!-- Rings -->
+                            <div class="ring ring-1"></div>
+                            <div class="ring ring-2"></div>
+                            <div class="ring ring-3"></div>
+                            <!-- Sphere -->
+                            <div class="glow-sphere"></div>
+                            <div class="sphere-text">Iseer</div>
+                        </div>
+                        <!-- Floating Labels -->
+                        <div class="floating-label label-alignment glass-panel"><span>Alignment</span> <i class="ri-arrow-right-up-line"></i></div>
+                        <div class="floating-label label-rigor glass-panel active"><span>Rigor</span> <i class="ri-arrow-right-up-line"></i></div>
+                        <div class="floating-label label-universality glass-panel"><span>Universality</span> <i class="ri-arrow-right-up-line"></i></div>
+                        <div class="floating-label label-interpretability glass-panel"><span>Interpretability</span> <i class="ri-arrow-right-up-line"></i></div>
+                        <div class="floating-label label-reliability glass-panel"><span>Reliability</span> <i class="ri-arrow-right-up-line"></i></div>
+                        <div class="floating-label label-human glass-panel"><div class="human-text">Human-<br>in-the-<br>loop</div> <i class="ri-arrow-right-up-line"></i></div>
+                    </div>
+                </div>
+
+                <!-- Right: Content -->
+                <div class="content-panel">
+                    <div class="section-label neon-text">DOCTRINE</div>
+                    <h2 class="content-title">Rigor</h2>
+                    <p class="content-desc">Depth over hype; method over myth.</p>
+                    <ul class="content-bullets">
+                        <li class="bullet-item"><span class="dot"></span> Reproducible evaluations</li>
+                        <li class="bullet-item"><span class="dot"></span> Causal checks > correlation</li>
+                        <li class="bullet-item"><span class="dot"></span> Ablations, not anecdotes</li>
+                    </ul>
+                    <div class="content-buttons">
+                        <a href="#" class="btn-outline magnetic"><span class="btn-text">Our principles</span> <i class="ri-arrow-right-line"></i></a>
+                        <a href="#" class="btn-solid magnetic"><span class="btn-text">Field notes</span> <i class="ri-arrow-right-up-line"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- News Section -->
+        <section class="news-section">
+            <div class="news-container">
+                <div class="news-header">
+                    <div>
+                        <span class="section-tag">[ News ]</span>
+                        <h2 class="news-title">Latest updates</h2>
+                    </div>
+                    <a href="#" class="btn-outline-dark magnetic">EXPLORE MORE</a>
+                </div>
+                
+                <div class="news-list">
+                    <!-- Article 1 -->
+                    <article class="news-item">
+                        <div class="news-meta"><span class="news-date">January 24, 2026</span></div>
+                        <div class="news-content">
+                            <h3 class="news-heading">Introducing Iseer Kin</h3>
+                            <p class="news-excerpt">Kin is a social platform designed to connect language learners and culture enthusiasts across the globe, bridging the gap between people who want to learn new languages and those who want to share their native tongue.</p>
+                            <div class="news-footer">
+                                <span class="news-category">Product</span>
+                                <a href="#" class="btn-read magnetic">READ</a>
+                            </div>
+                        </div>
+                        <div class="news-image"><img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2564&auto=format&fit=crop" alt="Kin"></div>
+                    </article>
+
+                    <!-- Article 2 -->
+                    <article class="news-item">
+                        <div class="news-meta"><span class="news-date">October 07, 2025</span></div>
+                        <div class="news-content">
+                            <h3 class="news-heading">Iseer's Principles for AI and Employment</h3>
+                            <p class="news-excerpt">As synthetic intelligence reshapes the global workforce, Iseer is engineering systems designed for human augmentation rather than replacement. Here's our framework for responsible deployment and what the data reveals about the transition ahead.</p>
+                            <div class="news-footer">
+                                <span class="news-category">Research</span>
+                                <a href="#" class="btn-read magnetic">READ</a>
+                            </div>
+                        </div>
+                        <div class="news-image"><img src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&w=2670&auto=format&fit=crop" alt="AI Principles"></div>
+                    </article>
+
+                    <!-- Article 3 -->
+                    <article class="news-item">
+                        <div class="news-meta"><span class="news-date">September 05, 2025</span></div>
+                        <div class="news-content">
+                            <h3 class="news-heading">Countdown to the Iseer Live Launch</h3>
+                            <p class="news-excerpt">A concise overview of our public launch, our principles, and what comes next.</p>
+                            <div class="news-footer">
+                                <span class="news-category">Company</span>
+                                <a href="#" class="btn-read magnetic">READ</a>
+                            </div>
+                        </div>
+                        <div class="news-image"><img src="https://images.unsplash.com/photo-1557672172-298e090bd0f1?q=80&w=2400&auto=format&fit=crop" alt="Launch"></div>
+                    </article>
+
+                    <!-- Article 4 -->
+                    <article class="news-item">
+                        <div class="news-meta"><span class="news-date">August 28, 2025</span></div>
+                        <div class="news-content">
+                            <h3 class="news-heading">Advances in Mechanistic Interpretability</h3>
+                            <p class="news-excerpt">Recent advances in mechanistic interpretability techniques for understanding the causal structure of neural representations and decision-making processes.</p>
+                            <div class="news-footer">
+                                <span class="news-category">Research</span>
+                                <a href="#" class="btn-read magnetic">READ</a>
+                            </div>
+                        </div>
+                        <div class="news-image"><img src="https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?q=80&w=2670&auto=format&fit=crop" alt="Research"></div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Crystal DNA Timeline Section -->
+        <section class="timeline-section crystal-timeline">
+            <div class="crystal-viewport">
+                <!-- Background ambient glow -->
+                <div class="crystal-bg-glow"></div>
+                <div class="crystal-particles"></div>
+                
+                <div class="timeline-header-3d">
+                    <span class="section-tag crystal-tag">[ Roadmap ]</span>
+                    <h2 class="stats-title crystal-title">Evolution</h2>
+                </div>
+                
+                <div class="crystal-scene">
+                    <div class="crystal-spin-wrapper">
+                        <div class="crystal-helix" id="crystal-helix">
+                            <!-- Milestones attached to the helix -->
+                            <div class="crystal-milestone" data-rung="5">
+                                <div class="crystal-node"><div class="crystal-core"></div></div>
+                                <div class="crystal-connector"></div>
+                                <div class="crystal-card">
+                                    <div class="crystal-reflection"></div>
+                                    <div class="timeline-year">2025</div>
+                                    <h3 class="timeline-title">Foundation</h3>
+                                    <p>Establishing the core principles and infrastructure for synthetic intelligence.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="crystal-milestone" data-rung="17">
+                                <div class="crystal-node"><div class="crystal-core"></div></div>
+                                <div class="crystal-connector"></div>
+                                <div class="crystal-card">
+                                    <div class="crystal-reflection"></div>
+                                    <div class="timeline-year">Q1 2026</div>
+                                    <h3 class="timeline-title">First Model</h3>
+                                    <p>Launch of our initial mechanistic interpretability tools for general use.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="crystal-milestone" data-rung="29">
+                                <div class="crystal-node"><div class="crystal-core"></div></div>
+                                <div class="crystal-connector"></div>
+                                <div class="crystal-card">
+                                    <div class="crystal-reflection"></div>
+                                    <div class="timeline-year">Q2 2026</div>
+                                    <h3 class="timeline-title">Research</h3>
+                                    <p>Publishing foundational breakthroughs in alignment and capability evaluations.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="crystal-milestone" data-rung="41">
+                                <div class="crystal-node"><div class="crystal-core"></div></div>
+                                <div class="crystal-connector"></div>
+                                <div class="crystal-card">
+                                    <div class="crystal-reflection"></div>
+                                    <div class="timeline-year">Q4 2026</div>
+                                    <h3 class="timeline-title">Public Launch</h3>
+                                    <p>Full deployment of the Iseer ecosystem for enterprise and individual use.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="crystal-milestone" data-rung="53">
+                                <div class="crystal-node"><div class="crystal-core"></div></div>
+                                <div class="crystal-connector"></div>
+                                <div class="crystal-card">
+                                    <div class="crystal-reflection"></div>
+                                    <div class="timeline-year">2027+</div>
+                                    <h3 class="timeline-title">Future</h3>
+                                    <p>Scaling human-in-the-loop systems toward beneficial artificial general intelligence.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section - Liquid Glass -->
+        <section class="pricing-section">
+            <div class="pricing-liquid-bg"></div>
+            
+            <div class="pricing-header">
+                <div>
+                    <span class="section-tag">[ Access ]</span>
+                    <h2 class="section-title">Fluid Intelligence</h2>
+                </div>
+            </div>
+            
+            <div class="pricing-container">
+                <!-- Basic Plan -->
+                <div class="liquid-card plan-essential" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-perspective="1000">
+                    <div class="liquid-glass-layer primary"></div>
+                    <div class="liquid-content">
+                        <div class="plan-header">
+                            <h3>Essential</h3>
+                            <div class="price">
+                                <span class="currency">$</span>
+                                <span class="number">29</span>
+                                <span class="period">/mo</span>
+                            </div>
+                        </div>
+                        <ul class="liquid-features">
+                            <li class="pricing-bullet"><i class="ri-drop-line"></i> Foundation Models</li>
+                            <li class="pricing-bullet"><i class="ri-drop-line"></i> 10K Requests/mo</li>
+                            <li class="pricing-bullet"><i class="ri-drop-line"></i> Standard Support</li>
+                        </ul>
+                        <a href="#" class="btn-liquid"><span>Start Essential</span></a>
+                    </div>
+                </div>
+
+                <!-- Pro Plan (Featured, Asymmetric) -->
+                <div class="liquid-card plan-pro featured" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-perspective="1200">
+                    <!-- Multiple liquid layers for depth -->
+                    <div class="liquid-glass-layer primary"></div>
+                    <div class="liquid-glass-layer secondary"></div>
+                    <div class="liquid-blob"></div>
+                    <div class="liquid-content">
+                        <div class="featured-badge">Most Popular</div>
+                        <div class="plan-header">
+                            <h3>Arete Pro</h3>
+                            <div class="price">
+                                <span class="currency">$</span>
+                                <span class="number">99</span>
+                                <span class="period">/mo</span>
+                            </div>
+                        </div>
+                        <ul class="liquid-features">
+                            <li class="pricing-bullet"><i class="ri-blaze-line"></i> Advanced Arete Models</li>
+                            <li class="pricing-bullet"><i class="ri-blaze-line"></i> Unlimited Requests</li>
+                            <li class="pricing-bullet"><i class="ri-blaze-line"></i> Priority Compute</li>
+                            <li class="pricing-bullet"><i class="ri-blaze-line"></i> Mechanistic Insights</li>
+                            <li class="pricing-bullet"><i class="ri-blaze-line"></i> Custom Fine-Tuning</li>
+                        </ul>
+                        <a href="#" class="btn-liquid featured-btn"><span>Upgrade to Pro</span></a>
+                    </div>
+                </div>
+
+                <!-- Enterprise Plan -->
+                <div class="liquid-card plan-enterprise" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-perspective="1000">
+                    <div class="liquid-glass-layer primary"></div>
+                    <div class="liquid-content">
+                        <div class="plan-header">
+                            <h3>Enterprise</h3>
+                            <div class="price">
+                                <span class="text-price">Custom</span>
+                            </div>
+                        </div>
+                        <ul class="liquid-features">
+                            <li class="pricing-bullet"><i class="ri-infinity-line"></i> Dedicated Clusters</li>
+                            <li class="pricing-bullet"><i class="ri-infinity-line"></i> Custom Fine-tuning</li>
+                            <li class="pricing-bullet"><i class="ri-infinity-line"></i> White-glove SLA</li>
+                        </ul>
+                        <a href="#" class="btn-liquid outline"><span>Contact Sales</span></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- API Playground Section -->
+        <section class="api-playground-section">
+            <div class="api-bg-glow"></div>
+            
+            <div class="api-header">
+                <div>
+                    <span class="section-tag liquid-text">[ Developer ]</span>
+                    <h2 class="section-title">Immersive Workspace</h2>
+                </div>
+                <p class="section-subtitle">A next-generation playground designed for fluid integration.</p>
+            </div>
+
+            <div class="api-workspace">
+                <!-- Background ambient blobs for liquid effect -->
+                <div class="workspace-blob blob-1"></div>
+                <div class="workspace-blob blob-2"></div>
+
+                <div class="workspace-col-left">
+                    <!-- Auth Panel -->
+                    <div class="api-panel panel-auth liquid-glass" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.3">
+                        <div class="glass-reflection"></div>
+                        <div class="panel-header">
+                            <div class="panel-title"><i class="ri-key-2-line"></i> Authentication</div>
+                            <div class="api-health">
+                                <span class="status-dot green pulse"></span> <span class="status-text">Operational</span>
+                            </div>
+                        </div>
+                        <div class="panel-body">
+                            <div class="input-glass">
+                                <input type="password" value="sk-arete-x9f8h2m4n5b6v7c8" readonly>
+                                <button class="btn-icon copy-btn"><i class="ri-file-copy-line"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Docs Preview -->
+                    <div class="api-panel panel-docs liquid-glass" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.2">
+                        <div class="glass-reflection"></div>
+                        <div class="panel-header">
+                            <div class="panel-title"><i class="ri-book-read-line"></i> Docs Preview</div>
+                        </div>
+                        <div class="panel-body">
+                            <h4 class="endpoint"><span class="method post">POST</span> /v1/completions</h4>
+                            <p class="doc-desc">Creates a model response for the given chat conversation. Supports streaming and function calling natively.</p>
+                            <a href="#" class="btn-text-liquid">Read full docs <i class="ri-arrow-right-line"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="workspace-col-main">
+                    <!-- Request Builder -->
+                    <div class="api-panel panel-request liquid-glass main-panel" data-tilt data-tilt-max="2" data-tilt-speed="600" data-tilt-glare data-tilt-max-glare="0.1">
+                        <div class="glass-reflection"></div>
+                        <div class="panel-header main-header">
+                            <div class="tabs-glass language-tabs">
+                                <button class="lang-tab active" data-lang="python">Python</button>
+                                <button class="lang-tab" data-lang="javascript">JavaScript</button>
+                                <button class="lang-tab" data-lang="typescript">TypeScript</button>
+                                <button class="lang-tab" data-lang="curl">cURL</button>
+                                <button class="lang-tab" data-lang="go">Go</button>
+                                <button class="lang-tab" data-lang="rust">Rust</button>
+                                <div class="tab-indicator"></div>
+                            </div>
+                            <div class="api-actions">
+                                <button class="btn-run magnetic" id="run-api-btn">
+                                    <div class="btn-liquid-bg"></div>
+                                    <i class="ri-play-fill"></i> <span>Run API</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="panel-body code-container">
+                            <div class="code-editor" id="request-code">
+<pre><code class="language-python"><span class="keyword">import</span> iseer
+
+client = iseer.Client(api_key=<span class="string">"sk-arete-..."</span>)
+
+<span class="comment"># Stream a completion from Arete Pro</span>
+response = client.completion.create(
+    model=<span class="string">"arete-pro"</span>,
+    messages=[
+        {<span class="string">"role"</span>: <span class="string">"system"</span>, <span class="string">"content"</span>: <span class="string">"You are a helpful assistant."</span>},
+        {<span class="string">"role"</span>: <span class="string">"user"</span>, <span class="string">"content"</span>: <span class="string">"Explain mechanistic interpretability."</span>}
+    ],
+    stream=<span class="keyword">True</span>
+)</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Response Viewer -->
+                    <div class="api-panel panel-response liquid-glass main-panel" data-tilt data-tilt-max="2" data-tilt-speed="600" data-tilt-glare data-tilt-max-glare="0.1">
+                        <div class="glass-reflection"></div>
+                        <div class="panel-header main-header response-header">
+                            <div class="response-metrics">
+                                <span class="metric"><i class="ri-timer-line"></i> <span class="val" id="res-time">--</span></span>
+                                <span class="metric"><i class="ri-coin-line"></i> <span class="val" id="res-tokens">--</span></span>
+                                <span class="metric status-indicator" id="res-status"><i class="ri-subtract-line"></i> <span class="val">Ready</span></span>
+                            </div>
+                            <button class="btn-icon copy-btn"><i class="ri-file-copy-line"></i></button>
+                        </div>
+                        <div class="panel-body code-container stream-container">
+                            <div class="response-stream" id="response-content">
+                                <div class="placeholder-text">Awaiting request...</div>
+                                <span class="cursor-blink" style="display: none;"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="workspace-col-right">
+                    <!-- Code Examples -->
+                    <div class="api-panel panel-examples liquid-glass" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.2">
+                        <div class="glass-reflection"></div>
+                        <div class="panel-header">
+                            <div class="panel-title"><i class="ri-code-box-line"></i> Examples</div>
+                        </div>
+                        <div class="panel-body">
+                            <ul class="example-list">
+                                <li class="example-item active">
+                                    <div class="ex-icon"><i class="ri-chat-3-line"></i></div>
+                                    <div class="ex-text">Basic Chat</div>
+                                </li>
+                                <li class="example-item">
+                                    <div class="ex-icon"><i class="ri-functions"></i></div>
+                                    <div class="ex-text">Function Calling</div>
+                                </li>
+                                <li class="example-item">
+                                    <div class="ex-icon"><i class="ri-bar-chart-horizontal-line"></i></div>
+                                    <div class="ex-text">Streaming Response</div>
+                                </li>
+                                <li class="example-item">
+                                    <div class="ex-icon"><i class="ri-mind-map"></i></div>
+                                    <div class="ex-text">Embeddings Gen</div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section class="team-section">
+            <div class="team-bg-glow"></div>
+            
+            <div class="team-header">
+                <div>
+                    <span class="section-tag liquid-text">[ Core ]</span>
+                    <h2 class="section-title">The Architects</h2>
+                </div>
+                <p class="section-subtitle">Pioneering the next era of synthetic intelligence.</p>
+            </div>
+
+            <div class="team-container">
+                <!-- Profile 1: Leader (Large) -->
+                <div class="team-card liquid-glass card-large" data-tilt data-tilt-max="4" data-tilt-speed="400" data-tilt-perspective="1500" data-tilt-glare data-tilt-max-glare="0.2">
+                    <div class="glass-reflection"></div>
+                    <div class="liquid-distortion"></div>
+                    <div class="card-bg-image" style="background-image: url('https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=800&auto=format&fit=crop');"></div>
+                    <div class="card-content">
+                        <div class="profile-header">
+                            <h3>Dr. Elena Rostova</h3>
+                            <span class="role">Chief of AI Alignment</span>
+                        </div>
+                        <div class="profile-details">
+                            <p class="intro">"Dedicated to ensuring AGI benefits humanity through mechanistic approaches and robust oversight."</p>
+                            <div class="meta-grid">
+                                <div class="meta-item">
+                                    <span class="meta-label">Specialty</span>
+                                    <span class="meta-val">Mechanistic Interpretability</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span class="meta-label">Experience</span>
+                                    <span class="meta-val">15 Years</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span class="meta-label">Featured Projects</span>
+                                    <span class="meta-val">Arete Pro Core, Kin Protocol</span>
+                                </div>
+                            </div>
+                            <div class="social-links">
+                                <a href="#" class="social-icon magnetic"><i class="ri-linkedin-fill"></i></a>
+                                <a href="#" class="social-icon magnetic"><i class="ri-twitter-x-line"></i></a>
+                                <a href="#" class="social-icon magnetic"><i class="ri-github-fill"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile 2: Tall -->
+                <div class="team-card liquid-glass card-tall" data-tilt data-tilt-max="6" data-tilt-speed="400" data-tilt-perspective="1200" data-tilt-glare data-tilt-max-glare="0.3">
+                    <div class="glass-reflection"></div>
+                    <div class="liquid-distortion"></div>
+                    <div class="card-bg-image" style="background-image: url('https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=800&auto=format&fit=crop');"></div>
+                    <div class="card-content">
+                        <div class="profile-header">
+                            <h3>Marcus Chen</h3>
+                            <span class="role">Lead Neural Architect</span>
+                        </div>
+                        <div class="profile-details">
+                            <p class="intro">Building the structural foundation of fluid intelligence for next-gen models.</p>
+                            <div class="meta-grid vertical">
+                                <div class="meta-item">
+                                    <span class="meta-label">Specialty</span>
+                                    <span class="meta-val">Distributed Training</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span class="meta-label">Experience</span>
+                                    <span class="meta-val">10 Years</span>
+                                </div>
+                            </div>
+                            <div class="social-links">
+                                <a href="#" class="social-icon magnetic"><i class="ri-linkedin-fill"></i></a>
+                                <a href="#" class="social-icon magnetic"><i class="ri-github-fill"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile 3: Wide -->
+                <div class="team-card liquid-glass card-wide" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-perspective="1200" data-tilt-glare data-tilt-max-glare="0.2">
+                    <div class="glass-reflection"></div>
+                    <div class="liquid-distortion"></div>
+                    <div class="card-bg-image" style="background-image: url('https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=800&auto=format&fit=crop');"></div>
+                    <div class="card-content">
+                        <div class="profile-header">
+                            <h3>Sarah Jenkins</h3>
+                            <span class="role">Head of Synthetic Data</span>
+                        </div>
+                        <div class="profile-details">
+                            <p class="intro">Curating high-fidelity environments for unbiased and universal model training.</p>
+                            <div class="meta-grid">
+                                <div class="meta-item">
+                                    <span class="meta-label">Specialty</span>
+                                    <span class="meta-val">Bias Mitigation</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span class="meta-label">Projects</span>
+                                    <span class="meta-val">Universality Benchmark</span>
+                                </div>
+                            </div>
+                            <div class="social-links">
+                                <a href="#" class="social-icon magnetic"><i class="ri-twitter-x-line"></i></a>
+                                <a href="#" class="social-icon magnetic"><i class="ri-github-fill"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile 4: Standard -->
+                <div class="team-card liquid-glass card-standard" data-tilt data-tilt-max="8" data-tilt-speed="400" data-tilt-perspective="1000" data-tilt-glare data-tilt-max-glare="0.2">
+                    <div class="glass-reflection"></div>
+                    <div class="liquid-distortion"></div>
+                    <div class="card-bg-image" style="background-image: url('https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=800&auto=format&fit=crop');"></div>
+                    <div class="card-content">
+                        <div class="profile-header">
+                            <h3>David Kim</h3>
+                            <span class="role">VP of Engineering</span>
+                        </div>
+                        <div class="profile-details">
+                            <p class="intro">Scaling systems from research prototypes to enterprise-grade infrastructure.</p>
+                            <div class="meta-grid">
+                                <div class="meta-item">
+                                    <span class="meta-label">Experience</span>
+                                    <span class="meta-val">12 Years</span>
+                                </div>
+                            </div>
+                            <div class="social-links">
+                                <a href="#" class="social-icon magnetic"><i class="ri-linkedin-fill"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Careers Section -->
+        <section class="careers-section">
+            <div class="careers-bg-glow"></div>
+            
+            <div class="careers-header">
+                <div>
+                    <span class="section-tag liquid-text">[ Careers ]</span>
+                    <h2 class="section-title">Join the Future</h2>
+                </div>
+                <p class="section-subtitle">Help us build the foundations of synthetic intelligence.</p>
+            </div>
+
+            <!-- Stats Counters -->
+            <div class="careers-stats">
+                <div class="stat-item liquid-glass" data-tilt data-tilt-max="10">
+                    <div class="stat-value"><span class="stat-num" data-target="24">0</span></div>
+                    <div class="stat-label">Open Positions</div>
+                </div>
+                <div class="stat-item liquid-glass" data-tilt data-tilt-max="10">
+                    <div class="stat-value"><span class="stat-num" data-target="150">0</span><span class="stat-suffix">+</span></div>
+                    <div class="stat-label">Global Members</div>
+                </div>
+                <div class="stat-item liquid-glass" data-tilt data-tilt-max="10">
+                    <div class="stat-value"><span class="stat-num" data-target="12">0</span></div>
+                    <div class="stat-label">Countries Hiring</div>
+                </div>
+                <div class="stat-item liquid-glass" data-tilt data-tilt-max="10">
+                    <div class="stat-value"><span class="stat-num" data-target="99">0</span><span class="stat-suffix">%</span></div>
+                    <div class="stat-label">Satisfaction</div>
+                </div>
+            </div>
+
+            <!-- Hiring Journey Timeline -->
+            <div class="hiring-journey">
+                <h3 class="subsection-title">The Journey</h3>
+                <div class="journey-track">
+                    <div class="journey-line">
+                        <div class="journey-line-fill"></div>
+                    </div>
+                    <div class="journey-nodes">
+                        <div class="journey-node liquid-glass" data-tilt>
+                            <div class="node-icon"><i class="ri-search-eye-line"></i></div>
+                            <span class="node-text">Discover</span>
+                        </div>
+                        <div class="journey-node liquid-glass" data-tilt>
+                            <div class="node-icon"><i class="ri-file-paper-2-line"></i></div>
+                            <span class="node-text">Apply</span>
+                        </div>
+                        <div class="journey-node liquid-glass" data-tilt>
+                            <div class="node-icon"><i class="ri-macbook-line"></i></div>
+                            <span class="node-text">Interview</span>
+                        </div>
+                        <div class="journey-node liquid-glass" data-tilt>
+                            <div class="node-icon"><i class="ri-brain-line"></i></div>
+                            <span class="node-text">Assessment</span>
+                        </div>
+                        <div class="journey-node liquid-glass" data-tilt>
+                            <div class="node-icon"><i class="ri-hand-coin-line"></i></div>
+                            <span class="node-text">Offer</span>
+                        </div>
+                        <div class="journey-node liquid-glass highlight" data-tilt>
+                            <div class="node-icon"><i class="ri-rocket-2-line"></i></div>
+                            <span class="node-text">Join Iseer</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Talent Hub (Jobs Grid) -->
+            <div class="talent-hub">
+                <h3 class="subsection-title">Open Opportunities</h3>
+                <div class="talent-grid">
+                    <!-- Featured Role (Large) -->
+                    <div class="job-card liquid-glass card-large" data-tilt data-tilt-max="3" data-tilt-glare data-tilt-max-glare="0.2" data-tilt-perspective="1500">
+                        <div class="glass-reflection"></div>
+                        <div class="job-header">
+                            <span class="job-dept">Engineering</span>
+                            <h4 class="job-title">Senior ML Infrastructure Engineer</h4>
+                        </div>
+                        <div class="job-tags">
+                            <span class="tag"><i class="ri-map-pin-line"></i> San Francisco / Remote</span>
+                            <span class="tag"><i class="ri-time-line"></i> Full-time</span>
+                            <span class="tag"><i class="ri-bar-chart-line"></i> Senior</span>
+                        </div>
+                        <div class="job-details-hover">
+                            <div class="job-hover-content">
+                                <p class="job-desc">Design and scale the distributed systems that power our next-generation foundation models. You will be responsible for orchestrating massive compute clusters.</p>
+                                <div class="job-salary">
+                                    <span class="salary-label">Expected Salary</span>
+                                    <strong class="salary-val">$200k - $300k + Equity</strong>
+                                </div>
+                                <a href="#" class="btn-liquid magnetic btn-apply"><span>Apply Now</span></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Role 2 (Standard) -->
+                    <div class="job-card liquid-glass card-standard" data-tilt data-tilt-max="5" data-tilt-glare data-tilt-max-glare="0.2" data-tilt-perspective="1000">
+                        <div class="glass-reflection"></div>
+                        <div class="job-header">
+                            <span class="job-dept">Research</span>
+                            <h4 class="job-title">Interpretability Scientist</h4>
+                        </div>
+                        <div class="job-tags">
+                            <span class="tag"><i class="ri-map-pin-line"></i> London / Remote</span>
+                            <span class="tag"><i class="ri-time-line"></i> Full-time</span>
+                        </div>
+                        <div class="job-details-hover">
+                            <div class="job-hover-content">
+                                <p class="job-desc">Reverse-engineer neural networks to uncover human-understandable algorithms within weights.</p>
+                                <div class="job-salary">
+                                    <strong class="salary-val">$180k - $250k</strong>
+                                </div>
+                                <a href="#" class="btn-liquid outline magnetic btn-apply"><span>Apply Now</span></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Role 3 (Wide) -->
+                    <div class="job-card liquid-glass card-wide" data-tilt data-tilt-max="4" data-tilt-glare data-tilt-max-glare="0.2" data-tilt-perspective="1200">
+                        <div class="glass-reflection"></div>
+                        <div class="job-header">
+                            <span class="job-dept">Product</span>
+                            <h4 class="job-title">Principal Product Designer</h4>
+                        </div>
+                        <div class="job-tags">
+                            <span class="tag"><i class="ri-map-pin-line"></i> New York / Remote</span>
+                            <span class="tag"><i class="ri-time-line"></i> Full-time</span>
+                            <span class="tag"><i class="ri-bar-chart-line"></i> Principal</span>
+                        </div>
+                        <div class="job-details-hover">
+                            <div class="job-hover-content">
+                                <p class="job-desc">Shape the future of human-AI interaction. Create breathtaking liquid glass interfaces and immersive developer experiences.</p>
+                                <div class="job-salary">
+                                    <strong class="salary-val">$190k - $280k</strong>
+                                </div>
+                                <a href="#" class="btn-liquid outline magnetic btn-apply"><span>Apply Now</span></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Why Join Us (Feature Panels) -->
+            <div class="perks-section">
+                <h3 class="subsection-title">Why Join Iseer?</h3>
+                <div class="perks-grid">
+                    <div class="perk-card liquid-glass" data-tilt data-tilt-max="10">
+                        <i class="ri-flask-line"></i>
+                        <h5>Cutting-edge AI Research</h5>
+                    </div>
+                    <div class="perk-card liquid-glass" data-tilt data-tilt-max="10">
+                        <i class="ri-home-wifi-line"></i>
+                        <h5>Flexible Work</h5>
+                    </div>
+                    <div class="perk-card liquid-glass" data-tilt data-tilt-max="10">
+                        <i class="ri-earth-line"></i>
+                        <h5>Global Team</h5>
+                    </div>
+                    <div class="perk-card liquid-glass" data-tilt data-tilt-max="10">
+                        <i class="ri-book-open-line"></i>
+                        <h5>Learning & Growth</h5>
+                    </div>
+                    <div class="perk-card liquid-glass" data-tilt data-tilt-max="10">
+                        <i class="ri-lightbulb-flash-line"></i>
+                        <h5>Innovation Culture</h5>
+                    </div>
+                    <div class="perk-card liquid-glass" data-tilt data-tilt-max="10">
+                        <i class="ri-heart-pulse-line"></i>
+                        <h5>Competitive Benefits</h5>
+                    </div>
+                    <div class="perk-card liquid-glass" data-tilt data-tilt-max="10">
+                        <i class="ri-macbook-line"></i>
+                        <h5>Premium Equipment</h5>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Join Mission CTA -->
+            <div class="join-cta-container">
+                <div class="join-cta-card liquid-glass" data-tilt data-tilt-max="2" data-tilt-perspective="1500">
+                    <div class="cta-glow"></div>
+                    <h2>Ready to shape the future?</h2>
+                    <p>We are always looking for exceptional talent, even if you don't see a perfect role open.</p>
+                    <a href="#" class="btn-liquid magnetic cta-btn">
+                        <div class="btn-liquid-bg"></div>
+                        <span>Join Our Mission <i class="ri-arrow-right-up-line"></i></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="testimonials-section">
+            <div class="testimonials-header">
+                <div>
+                    <span class="section-tag">[ Voices ]</span>
+                    <h2 class="section-title">What They Say</h2>
+                </div>
+            </div>
+            
+            <div class="testimonials-carousel-wrapper">
+                <div class="testimonials-carousel">
+                    <!-- Cards will be duplicated by JS for infinite scroll -->
+                    <div class="testimonial-card interactive-card">
+                        <div class="card-border-gradient"></div>
+                        <div class="card-content">
+                            <div class="stars">
+                                <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i>
+                            </div>
+                            <p class="testimonial-text">"Iseer's infrastructure has fundamentally changed how we deploy our models. The speed and reliability are unmatched in the industry."</p>
+                            <div class="testimonial-author">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=100&auto=format&fit=crop" alt="User Avatar" class="avatar">
+                                <div class="author-info">
+                                    <h4>Michael Chen <i class="ri-verified-badge-fill verified-icon"></i></h4>
+                                    <span>CTO at Nexus AI</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-card interactive-card">
+                        <div class="card-border-gradient"></div>
+                        <div class="card-content">
+                            <div class="stars">
+                                <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i>
+                            </div>
+                            <p class="testimonial-text">"The level of mechanistic interpretability provided by Arete allows us to finally understand our network's decision boundaries with absolute clarity."</p>
+                            <div class="testimonial-author">
+                                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=100&auto=format&fit=crop" alt="User Avatar" class="avatar">
+                                <div class="author-info">
+                                    <h4>Sarah Jenkins <i class="ri-verified-badge-fill verified-icon"></i></h4>
+                                    <span>Lead Researcher, SynthData</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card interactive-card">
+                        <div class="card-border-gradient"></div>
+                        <div class="card-content">
+                            <div class="stars">
+                                <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-half-fill"></i>
+                            </div>
+                            <p class="testimonial-text">"Pioneering alignment research requires robust tooling. Iseer delivers a platform that seamlessly integrates human oversight into the training loop."</p>
+                            <div class="testimonial-author">
+                                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=100&auto=format&fit=crop" alt="User Avatar" class="avatar">
+                                <div class="author-info">
+                                    <h4>Dr. Elena Rostova <i class="ri-verified-badge-fill verified-icon"></i></h4>
+                                    <span>Director of Alignment, OpenAI</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card interactive-card">
+                        <div class="card-border-gradient"></div>
+                        <div class="card-content">
+                            <div class="stars">
+                                <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i>
+                            </div>
+                            <p class="testimonial-text">"As we scale our operations globally, Iseer's architecture ensures 99.99% uptime while handling millions of concurrent requests. Truly a game-changer."</p>
+                            <div class="testimonial-author">
+                                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=100&auto=format&fit=crop" alt="User Avatar" class="avatar">
+                                <div class="author-info">
+                                    <h4>David Kim <i class="ri-verified-badge-fill verified-icon"></i></h4>
+                                    <span>VP Engineering, ScaleCorp</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive World Map Section -->
+        <section class="world-map-section">
+            <div class="map-header">
+                <span class="section-tag">[ Global Network ]</span>
+                <h2 class="stats-title">Worldwide Intelligence</h2>
+                <p class="section-subtitle">Real-time data processing nodes across the globe.</p>
+            </div>
+            
+            <div class="globe-wrapper">
+                <div id="globeViz"></div>
+                
+                <!-- Info Card -->
+                <div id="globe-info-card" class="globe-info-card">
+                    <div class="g-card-glow"></div>
+                    <div class="g-card-content">
+                        <div class="g-card-header">
+                            <h3 id="g-card-title">Tokyo Node</h3>
+                            <span class="g-status-indicator pulse"></span>
+                        </div>
+                        <p id="g-card-desc">Primary Asian compute cluster</p>
+                        <div class="g-stats">
+                            <div class="g-stat">
+                                <span class="g-label">Latency</span>
+                                <span id="g-card-lat">12ms</span>
+                            </div>
+                            <div class="g-stat">
+                                <span class="g-label">Bandwidth</span>
+                                <span id="g-card-bw">1.2 Tbps</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats-section">
+            <div class="stats-header">
+                <div>
+                    <span class="section-tag">[ Impact ]</span>
+                    <h2 class="stats-title">Global Scale</h2>
+                </div>
+            </div>
+            <div class="stats-container">
+                <div class="stat-card tilt-card" data-tilt data-tilt-glare data-tilt-max-glare="0.2">
+                    <div class="stat-icon"><i class="ri-group-line"></i></div>
+                    <h3 class="stat-number"><span class="counter" data-target="25">0</span>M+</h3>
+                    <p class="stat-label">Active Users</p>
+                </div>
+                <div class="stat-card tilt-card" data-tilt data-tilt-glare data-tilt-max-glare="0.2">
+                    <div class="stat-icon"><i class="ri-earth-line"></i></div>
+                    <h3 class="stat-number"><span class="counter" data-target="150">0</span>+</h3>
+                    <p class="stat-label">Countries</p>
+                </div>
+                <div class="stat-card tilt-card" data-tilt data-tilt-glare data-tilt-max-glare="0.2">
+                    <div class="stat-icon"><i class="ri-server-line"></i></div>
+                    <h3 class="stat-number"><span class="counter" data-target="99.99">0</span>%</h3>
+                    <p class="stat-label">Uptime</p>
+                </div>
+                <div class="stat-card tilt-card" data-tilt data-tilt-glare data-tilt-max-glare="0.2">
+                    <div class="stat-icon"><i class="ri-book-open-line"></i></div>
+                    <h3 class="stat-number"><span class="counter" data-target="500">0</span>+</h3>
+                    <p class="stat-label">Research Papers</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- White Footer -->
+        <footer class="site-footer">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h4>PRODUCT</h4>
+                    <a href="#">Arete overview</a>
+                    <a href="#">Arete Blob</a>
+                    <a href="#">Use cases</a>
+                    <a href="#">Pricing</a>
+                    <a href="#">Models</a>
+                    <a href="#">Integrations</a>
+                    <a href="#">Pricing</a>
+                </div>
+                <div class="footer-col">
+                    <h4>RESEARCH</h4>
+                    <a href="#">Overview</a>
+                    <a href="#">Papers</a>
+                    <a href="#">Safety Research</a>
+                    <a href="#">Publications</a>
+                    <a href="#">Benchmarks</a>
+                    <a href="#">Open source</a>
+                    <a href="#">Impacts</a>
+                </div>
+                <div class="footer-col">
+                    <h4>SOLUTIONS</h4>
+                    <a href="#">Developers</a>
+                    <a href="#">Enterprise</a>
+                    <a href="#">Education</a>
+                    <a href="#">Healthcare</a>
+                    <a href="#">Financial Services</a>
+                    <a href="#">Government</a>
+                    <a href="#">Partnerships</a>
+                </div>
+                <div class="footer-col">
+                    <h4>RESOURCES</h4>
+                    <a href="#">News ›</a>
+                    <a href="#">Field notes ›</a>
+                    <a href="#">Documentation ›</a>
+                    <a href="#">Community <span class="badge">Soon</span></a>
+                    <a href="#" class="active-link">Changelog ›</a>
+                    <a href="#">Status Page ›</a>
+                    <a href="#">Support Center ›</a>
+                </div>
+                <div class="footer-col">
+                    <h4>COMPANY</h4>
+                    <a href="#">About</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Brand</a>
+                    <a href="#">Contact</a>
+                    <a href="#">Leadership</a>
+                    <a href="#">Investors</a>
+                    <a href="#">Press</a>
+                </div>
+                <div class="footer-col">
+                    <h4>LEGAL</h4>
+                    <a href="#">Acceptable Use Policy</a>
+                    <a href="#">Commercial Terms</a>
+                    <a href="#">Compliance</a>
+                    <a href="#">Consumer Terms</a>
+                    <a href="#">Privacy & Policy</a>
+                    <a href="#">Responsible Disclosure</a>
+                    <a href="#">Terms and Conditions</a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-logo">
+                    <img src="/home/inan/.gemini/antigravity/brain/864cbf89-be78-481e-9e9b-eaf1853a08e2/media__1784451749621.jpg" alt="Iseer Logo" class="footer-brand">
+                </div>
+                <div class="footer-social">
+                    <a href="#" class="social-btn"><i class="ri-twitter-x-line"></i></a>
+                    <a href="#" class="social-btn"><i class="ri-linkedin-fill"></i></a>
+                    <a href="#" class="social-btn"><i class="ri-youtube-fill"></i></a>
+                </div>
+                <div class="footer-copy">
+                    &copy; 2026 Iseer & Co.
+                </div>
+            </div>
+            <div class="footer-wave"></div>
+        </footer>
+
+        <!-- Floating Bottom Nav -->
+        <div class="bottom-nav-container">
+            <nav class="bottom-nav white-nav">
+                <a href="#" class="nav-item active"><i class="ri-home-5-fill"></i></a>
+                <a href="#" class="nav-item">Research <i class="ri-arrow-down-s-line"></i></a>
+                <a href="#" class="nav-item">Solutions <i class="ri-arrow-right-up-line"></i></a>
+                <a href="#" class="nav-item">Models <i class="ri-arrow-down-s-line"></i></a>
+                <a href="#" class="nav-item">About <i class="ri-arrow-down-s-line"></i></a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+    <script src="https://unpkg.com/three"></script>
+    <script src="https://unpkg.com/globe.gl"></script>
+    <script src="script.js"></script>
+</body>
+</html>
